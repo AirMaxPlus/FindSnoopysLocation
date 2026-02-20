@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>Sending location…</p>
+
+<script>
+navigator.geolocation.getCurrentPosition(function(pos){
+
+  const lat = pos.coords.latitude;
+  const lon = pos.coords.longitude;
+
+  const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSe6j76xbGn0MuHXQJOMcxtSp2_0AyoGbqNuMWCZsSGudpdAoQ/formResponse";
+
+  const f = document.createElement("form");
+  f.method = "POST";
+  f.action = formUrl;
+
+  const i = document.createElement("input");
+  i.name = "entry.248148243";
+  i.value = lat + "," + lon;
+
+  f.appendChild(i);
+  document.body.appendChild(f);
+  f.submit();
+
+}, function(){
+  document.body.innerHTML = "Location permission was denied.";
+});
+</script>
+</body>
+</html>
